@@ -1510,229 +1510,74 @@ if ('crlv' === 'upa') {
 
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"a1d9388ba3f8480d815d2273213c35b0","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 
-<!-- PRÉVIA DEMONSTRATIVA -->
-<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-
+<!-- PRÉVIA: SOMENTE A IMAGEM DE FUNDO COM AVISOS -->
 <style>
 #area-previa-demo {
     display: none;
     position: relative;
-    width: 700px;
-    max-width: 95%;
-    margin: 30px auto;
-    padding: 0;
-    background: repeating-linear-gradient(135deg, #fff 0px, #fff 18px, #fff1a8 18px, #fff1a8 36px);
-    border: 12px solid #d90000;
+    width: min(100%, 700px);
+    margin: 18px auto;
     overflow: hidden;
-    font-family: Arial, sans-serif;
-    color: #222;
+    background: #fff;
+    border: 8px solid #d90000;
+    box-sizing: border-box;
+    isolation: isolate;
+}
+#area-previa-demo .imagem-gato-previa {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+#area-previa-demo .faixa-previa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 12px 8px;
+    color: #fff;
+    background: rgba(217, 0, 0, .94);
+    text-align: center;
+    font: 800 clamp(12px, 2.5vw, 20px)/1.25 Arial, sans-serif;
     box-sizing: border-box;
 }
-
-#area-previa-demo .topo-previa,
-#area-previa-demo .rodape-alerta {
-    background: #d90000;
-    color: #fff;
-    text-align: center;
-    font-weight: 900;
-    padding: 14px 8px;
-    font-size: 19px;
-    position: relative;
-    z-index: 5;
-}
-
+#area-previa-demo .faixa-previa.topo { top: 0; }
+#area-previa-demo .faixa-previa.rodape { bottom: 0; }
 #area-previa-demo .marca-previa {
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: rotate(-35deg);
-    color: rgba(220, 0, 0, 0.48);
-    font-size: 115px;
-    font-weight: 900;
-    pointer-events: none;
-    z-index: 3;
-    white-space: nowrap;
-}
-
-#area-previa-demo .conteudo-previa {
-    position: relative;
     z-index: 2;
-    padding: 30px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    color: rgba(220, 0, 0, .58);
+    font: 900 clamp(48px, 13vw, 112px)/1 Arial, sans-serif;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 1px rgba(255,255,255,.2);
 }
-
-#area-previa-demo h2 {
-    text-align: center;
-    color: #222;
-    margin: 0 0 8px;
-}
-
-#area-previa-demo .subtitulo {
-    text-align: center;
-    margin-bottom: 30px;
-    font-weight: bold;
-}
-
-#area-previa-demo .campo-previa {
-    padding: 13px;
-    margin: 8px 0;
-    background: rgba(255,255,255,0.65);
-    border: 1px solid #aaa;
-    border-radius: 5px;
-}
-
-#area-previa-demo .campo-previa small {
-    display: block;
-    margin-bottom: 5px;
-    color: #555;
-}
-
-#area-previa-demo .campo-previa strong {
-    font-size: 16px;
-}
-
-#area-previa-demo .rodape-previa {
-    margin-top: 25px;
-    text-align: center;
-    font-weight: bold;
-    color: #333;
-}
+#area-previa-demo .marca-previa.m2 { top: 25%; left: 48%; font-size: clamp(34px, 9vw, 76px); }
+#area-previa-demo .marca-previa.m3 { top: 77%; left: 52%; font-size: clamp(34px, 9vw, 76px); }
 </style>
 
-<div id="area-previa-demo">
-    <div class="topo-previa">
-        PRÉVIA DEMONSTRATIVA — SEM VALIDADE OFICIAL
-    </div>
-
+<div id="area-previa-demo" aria-label="Prévia com avisos, sem validade oficial">
+    <img class="imagem-gato-previa" src="clean-bg.png?v=20260504-3" alt="Imagem de fundo da prévia">
+    <div class="marca-previa m2">PRÉVIA</div>
     <div class="marca-previa">PRÉVIA</div>
-
-    <div class="conteudo-previa">
-        <h2>CONSULTA VEICULAR</h2>
-        <div class="subtitulo">DESPACHANTE SEBASTIÃO</div>
-
-        <div class="campo-previa">
-            <small>PLACA</small>
-            <strong id="demo-placa">NÃO INFORMADO</strong>
-        </div>
-
-        <div class="campo-previa">
-            <small>MARCA / MODELO</small>
-            <strong id="demo-modelo">NÃO INFORMADO</strong>
-        </div>
-
-        <div class="campo-previa">
-            <small>ANO DE FABRICAÇÃO / MODELO</small>
-            <strong id="demo-ano">NÃO INFORMADO</strong>
-        </div>
-
-        <div class="campo-previa">
-            <small>COR</small>
-            <strong id="demo-cor">NÃO INFORMADO</strong>
-        </div>
-
-        <div class="campo-previa">
-            <small>CHASSI</small>
-            <strong id="demo-chassi">NÃO INFORMADO</strong>
-        </div>
-
-        <div class="rodape-previa">
-            PRÉVIA DEMONSTRATIVA
-        </div>
-    </div>
-
-    <div class="rodape-alerta">
-        SIMULAÇÃO VISUAL — NÃO É DOCUMENTO OFICIAL
-    </div>
+    <div class="marca-previa m3">PRÉVIA</div>
+    <div class="faixa-previa topo">DOCUMENTO DE PRÉVIA - NÃO VÁLIDO PARA USO OFICIAL</div>
+    <div class="faixa-previa rodape">PAGUE PARA RECEBER O DOCUMENTO OFICIAL VÁLIDO</div>
 </div>
 
 <script>
-async function gerarPreviaDemonstrativa(dados = {}) {
-    const area = document.getElementById('area-previa-demo');
-
-    const preencher = (id, valor) => {
-        document.getElementById(id).textContent =
-            String(valor || 'NÃO INFORMADO');
-    };
-
-    preencher('demo-placa', dados.placa);
-    preencher('demo-modelo', dados.marcaModelo || dados.marca_modelo);
-    preencher(
-        'demo-ano',
-        [dados.anoFabricacao || dados.ano_fabricacao,
-         dados.anoModelo || dados.ano_modelo]
-        .filter(Boolean).join(' / ')
-    );
-    preencher('demo-cor', dados.cor);
-    preencher('demo-chassi', dados.chassi);
-
-    area.style.display = 'block';
-
-    await document.fonts.ready;
-
-    const canvas = await html2canvas(area, {
-        scale: 2,
-        backgroundColor: '#ffffff',
-        useCORS: true
-    });
-
-    area.style.display = 'none';
-
-    return canvas.toDataURL('image/png');
-}
-async function gerarPreviaDaConsulta() {
+function gerarPreviaDaConsulta() {
     const texto = document.getElementById('consulta-resultado-texto')?.textContent || '';
-
     if (!texto.trim()) {
-        alert('Faça uma consulta de placa primeiro.');
+        alert('Faça uma consulta primeiro.');
         return;
     }
-
-    function pegar(campo) {
-        const linha = texto.split('\n').find(l =>
-            l.toUpperCase().includes(campo.toUpperCase() + ':')
-        );
-
-        return linha
-            ? linha.substring(linha.indexOf(':') + 1).trim()
-            : '';
-    }
-
-    const imagem = await gerarPreviaDemonstrativa({
-        placa: pegar('PLACA'),
-        marcaModelo: pegar('MARCA/MODELO'),
-        anoFabricacao: pegar('ANO FABRICAÇÃO'),
-        anoModelo: pegar('ANO MODELO'),
-        cor: pegar('COR'),
-        chassi: pegar('CHASSI')
-    });
-
-    const area = document.getElementById('resultado-imagem-previa');
-    area.innerHTML = '';
-
-    const img = document.createElement('img');
-    img.src = imagem;
-    img.style.width = '100%';
-    img.style.borderRadius = '10px';
-    img.alt = 'Prévia demonstrativa';
-
-    const baixar = document.createElement('a');
-    baixar.href = imagem;
-    baixar.download = 'previa-consulta.png';
-    baixar.textContent = '⬇️ BAIXAR PRÉVIA';
-    baixar.style.display = 'block';
-    baixar.style.padding = '12px';
-    baixar.style.marginTop = '10px';
-    baixar.style.background = '#15803d';
-    baixar.style.color = '#fff';
-    baixar.style.textAlign = 'center';
-    baixar.style.borderRadius = '6px';
-    baixar.style.textDecoration = 'none';
-
-    area.appendChild(img);
-    area.appendChild(baixar);
+    const area = document.getElementById('area-previa-demo');
+    area.style.display = 'block';
+    area.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-    
 </script>
 
 </body>
