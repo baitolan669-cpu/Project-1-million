@@ -1640,6 +1640,28 @@ async function gerarPreviaDaConsulta() {
         const valorPx = Math.max(10, Math.round(14 * scale));
 
         itens.forEach((item, i) => {
+            // COORDENADA DEFINIDA: RENAVAM
+            // Ponto inicial: X=64 | Y=217
+            if (item.titulo.toUpperCase().includes('RENAVAM')) {
+                const x = 64 * scale;
+                const y = 217 * scale;
+                const largura = w - x - margem;
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x, y, largura, Math.round(34 * scale));
+                ctx.clip();
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = '#475569';
+                ctx.font = `700 ${tituloPx}px Arial`;
+                ctx.fillText(item.titulo.toUpperCase(), x, y, largura);
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${valorPx}px Arial`;
+                ctx.fillText(item.valor, x, y + tituloPx + Math.round(5 * scale), largura);
+                ctx.restore();
+                return;
+            }
+
             // COORDENADA DE TESTE: DETRAN - AM
             // Top (Y)=72 | Left (X)=28 | Width=140 | Height=10
             if (i === 0) {
@@ -1663,11 +1685,11 @@ async function gerarPreviaDaConsulta() {
                 return;
             }
 
-            // COORDENADA DE TESTE: PLACA
-            // Top (Y)=169.58 | Left (X)=41.41 | Width=60 | Height=14
+            // COORDENADA DEFINIDA: PLACA
+            // Ponto inicial: X=64 | Y=275 | Width=60 | Height=14
             if (item.titulo.toUpperCase().includes('PLACA')) {
-                const x = 41.41 * scale;
-                const y = 169.58 * scale;
+                const x = 64 * scale;
+                const y = 275 * scale;
                 const largura = 60 * scale;
                 const altura = 14 * scale;
                 ctx.save();
