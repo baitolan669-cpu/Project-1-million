@@ -1663,6 +1663,26 @@ async function gerarPreviaDaConsulta() {
                 return;
             }
 
+            // COORDENADA DE TESTE: PLACA
+            // Top (Y)=169.58 | Left (X)=41.41 | Width=60 | Height=14
+            if (item.titulo.toUpperCase().includes('PLACA')) {
+                const x = 41.41 * scale;
+                const y = 169.58 * scale;
+                const largura = 60 * scale;
+                const altura = 14 * scale;
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x, y, largura, altura);
+                ctx.clip();
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.max(8, Math.round(10 * scale))}px Arial`;
+                ctx.fillText(item.valor, x, y, largura);
+                ctx.restore();
+                return;
+            }
+
             // Os demais campos continuam no posicionamento automático até receberem coordenadas.
             const col = i % colunas;
             const row = Math.floor(i / colunas);
