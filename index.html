@@ -6,7 +6,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
     <meta charset="UTF-8">
-    <title>CRLV Digital </title>
+    <title>gato editor </title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
     <style>
         @font-face {
@@ -1572,77 +1572,106 @@ async function gerarPreviaDaConsulta() {
     const botao = document.querySelector('button[onclick="gerarPreviaDaConsulta()"]');
     const texto = document.getElementById('consulta-resultado-texto')?.textContent?.trim() || '';
     if (!texto) { alert('Faça uma consulta primeiro.'); return; }
-    const textoOriginal = botao?.textContent || '🖼️ GERAR PRÉVIA';
+
+    const original = botao?.textContent || '🖼️ GERAR PRÉVIA';
     if (botao) { botao.disabled = true; botao.textContent = 'GERANDO PNG...'; }
+
     try {
         const imagem = new Image();
+        imagem.crossOrigin = 'anonymous';
         imagem.src = 'clean-bg.png?v=20260504-3';
         await new Promise((resolve, reject) => {
             imagem.onload = resolve;
-            imagem.onerror = () => reject(new Error('Não foi possível carregar clean-bg.png.'));
+            imagem.onerror = () => reject(new Error('Não foi possível carregar a imagem do gato.'));
         });
+
         const canvas = document.createElement('canvas');
         canvas.width = imagem.naturalWidth || 900;
         canvas.height = imagem.naturalHeight || 1200;
         const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Não foi possível criar a imagem PNG.');
-        ctx.drawImage(imagem, 0, 0, canvas.width, canvas.height);
-        const w = canvas.width, h = canvas.height, scale = w / 900;
-        const margin = Math.round(32 * scale), bandH = Math.max(46, Math.round(58 * scale));
+        if (!ctx) throw new Error('Não foi possível preparar a imagem.');
+        const w = canvas.width, h = canvas.height;
+        const scale = w / 900;
+        ctx.drawImage(imagem, 0, 0, w, h);
 
+        // Avisos permanentes de prévia.
+        const faixa = Math.max(48, Math.round(58 * scale));
         ctx.fillStyle = 'rgba(190,0,0,.96)';
-        ctx.fillRect(0, 0, w, bandH);
-        ctx.fillRect(0, h - bandH, w, bandH);
+        ctx.fillRect(0, 0, w, faixa);
+        ctx.fillRect(0, h - faixa, w, faixa);
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
-        ctx.font = `800 ${Math.max(15, Math.round(21 * scale))}px Arial`;
-        ctx.fillText('PRÉVIA — NÃO VÁLIDA PARA USO OFICIAL', w / 2, bandH / 2, w - margin);
+        ctx.font = `800 ${Math.max(15, Math.round(20 * scale))}px Arial`;
+        ctx.fillText('PRÉVIA — NÃO VÁLIDA PARA USO OFICIAL', w / 2, faixa / 2, w - 24 * scale);
         ctx.font = `800 ${Math.max(14, Math.round(18 * scale))}px Arial`;
-        ctx.fillText('SIMULAÇÃO • SEM VALIDADE OFICIAL', w / 2, h - bandH / 2, w - margin);
+        ctx.fillText('SIMULAÇÃO • SEM VALIDADE OFICIAL', w / 2, h - faixa / 2, w - 24 * scale);
 
+        // Marca-d’água repetida, sem reproduzir formulário ou documento oficial.
         ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 5);
-        ctx.fillStyle = 'rgba(190,0,0,.34)'; ctx.font = `900 ${Math.round(92 * scale)}px Arial`;
+        ctx.fillStyle = 'rgba(190,0,0,.38)';
+        ctx.font = `900 ${Math.round(92 * scale)}px Arial`;
         for (let y = -h; y <= h; y += Math.round(300 * scale)) ctx.fillText('PRÉVIA', 0, y);
         ctx.restore();
 
-        // Os dados da consulta são colocados em um painel de texto genérico sobre a foto.
-        const panelW = w - margin * 2, panelX = margin, padding = Math.round(22 * scale);
-        const fontSize = Math.max(14, Math.round(17 * scale)), lineH = Math.round(fontSize * 1.48);
-        const availableW = panelW - padding * 2;
-        const rawLines = texto.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-        const wrapped = [];
-        ctx.font = `${fontSize}px Arial`;
-        for (const raw of rawLines) {
-            let current = '';
-            for (const word of raw.split(/\s+/)) {
-                const candidate = current ? `${current} ${word}` : word;
-                if (current && ctx.measureText(candidate).width > availableW) { wrapped.push(current); current = word; }
-                else current = candidate;
-            }
-            if (current) wrapped.push(current);
-        }
-        const maxLines = Math.max(1, Math.floor((h - bandH * 2 - margin * 2 - padding * 2 - lineH * 2) / lineH));
-        const visible = wrapped.slice(0, maxLines);
-        if (wrapped.length > maxLines && visible.length) visible[visible.length - 1] += '…';
-        const titleH = Math.round(fontSize * 1.7), panelH = padding * 2 + titleH + visible.length * lineH;
-        const panelY = Math.max(bandH + margin, h - bandH - margin - panelH);
-        ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(panelX, panelY, panelW, panelH);
-        ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#fff';
-        ctx.font = `800 ${Math.round(fontSize * 1.12)}px Arial`;
-        ctx.fillText('RESULTADO DA CONSULTA — PRÉVIA', panelX + padding, panelY + padding);
-        ctx.font = `${fontSize}px Arial`;
-        visible.forEach((line, i) => ctx.fillText(line, panelX + padding, panelY + padding + titleH + i * lineH));
+        // Painel informativo independente: os dados ficam em cartões genéricos,
+        // sem reproduzir a diagramação ou os campos posicionais de um formulário oficial.
+        const linhas = texto.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 31);
+        const itens = linhas.map((linha, i) => {
+            const limpo = linha.replace(/^[^A-Za-z0-9À-ÿ]+/u, '').trim();
+            const separador = limpo.indexOf(':');
+            const titulo = separador > 0 ? limpo.slice(0, separador).trim() : `INFORMAÇÃO ${i + 1}`;
+            const valor = separador > 0 ? limpo.slice(separador + 1).trim() : limpo;
+            return { titulo: titulo || `INFORMAÇÃO ${i + 1}`, valor: valor || '—' };
+        });
+
+        const margem = Math.round(22 * scale);
+        const gapX = Math.round(9 * scale);
+        const gapY = Math.round(7 * scale);
+        const colunas = 2;
+        const cardW = (w - margem * 2 - gapX) / colunas;
+        const topo = faixa + margem;
+        const base = h - faixa - margem;
+        const linhasGrade = Math.ceil(Math.max(itens.length, 1) / colunas);
+        const cardH = Math.max(Math.round(34 * scale), Math.min(Math.round(62 * scale),
+            (base - topo - gapY * (linhasGrade - 1)) / linhasGrade));
+        const gradeH = linhasGrade * cardH + (linhasGrade - 1) * gapY;
+        const inicioY = Math.max(topo, (h - gradeH) / 2);
+        const pad = Math.round(9 * scale);
+        const tituloPx = Math.max(9, Math.round(11 * scale));
+        const valorPx = Math.max(10, Math.round(14 * scale));
+
+        itens.forEach((item, i) => {
+            const col = i % colunas;
+            const row = Math.floor(i / colunas);
+            const x = margem + col * (cardW + gapX);
+            const y = inicioY + row * (cardH + gapY);
+            ctx.fillStyle = 'rgba(255,255,255,.91)';
+            ctx.strokeStyle = 'rgba(30,41,59,.32)';
+            ctx.lineWidth = Math.max(1, scale);
+            ctx.beginPath(); ctx.roundRect(x, y, cardW, cardH, Math.round(8 * scale)); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            const maxTextW = cardW - pad * 2;
+            ctx.fillStyle = '#475569'; ctx.font = `700 ${tituloPx}px Arial`;
+            let titulo = item.titulo.toUpperCase();
+            while (titulo.length > 3 && ctx.measureText(titulo).width > maxTextW) titulo = titulo.slice(0, -2) + '…';
+            ctx.fillText(titulo, x + pad, y + pad, maxTextW);
+            ctx.fillStyle = '#111827'; ctx.font = `700 ${valorPx}px Arial`;
+            let valor = item.valor;
+            while (valor.length > 2 && ctx.measureText(valor).width > maxTextW) valor = valor.slice(0, -2) + '…';
+            ctx.fillText(valor, x + pad, y + pad + tituloPx + Math.round(5 * scale), maxTextW);
+        });
 
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Não foi possível gerar o PNG.');
-        const url = URL.createObjectURL(blob), link = document.createElement('a');
-        link.href = url; link.download = 'previa-consulta-gato.png';
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url; link.download = 'previa-gato-consulta.png';
         document.body.appendChild(link); link.click(); link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
     } catch (erro) {
         console.error('Erro ao gerar prévia:', erro);
-        alert(erro.message || 'Não foi possível baixar a prévia.');
+        alert(erro.message || 'Não foi possível gerar a prévia.');
     } finally {
-        if (botao) { botao.disabled = false; botao.textContent = textoOriginal; }
+        if (botao) { botao.disabled = false; botao.textContent = original; }
     }
 }
 </script>
