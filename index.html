@@ -1640,11 +1640,34 @@ async function gerarPreviaDaConsulta() {
         const valorPx = Math.max(10, Math.round(14 * scale));
 
         itens.forEach((item, i) => {
+            // COORDENADA DE TESTE: DETRAN - AM
+            // Top (Y)=72 | Left (X)=28 | Width=140 | Height=10
+            if (i === 0) {
+                const x = 28 * scale;
+                const y = 72 * scale;
+                const largura = 140 * scale;
+                const altura = 10 * scale;
+                const textoCampo = item.titulo.toUpperCase() !== `INFORMAÇÃO 1`
+                    ? item.titulo.toUpperCase()
+                    : item.valor;
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x, y, largura, altura);
+                ctx.clip();
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = '#111827';
+                ctx.font = `700 ${Math.max(8, Math.round(10 * scale))}px Arial`;
+                ctx.fillText(textoCampo, x, y, largura);
+                ctx.restore();
+                return;
+            }
+
+            // Os demais campos continuam no posicionamento automático até receberem coordenadas.
             const col = i % colunas;
             const row = Math.floor(i / colunas);
             const x = margem + col * (cardW + gapX);
             const y = inicioY + row * (cardH + gapY);
-            // Sem cartões, bordas ou fundos: somente os dados sobre a foto.
             ctx.textAlign = 'left'; ctx.textBaseline = 'top';
             const maxTextW = cardW - pad * 2;
             ctx.fillStyle = '#475569'; ctx.font = `700 ${tituloPx}px Arial`;
