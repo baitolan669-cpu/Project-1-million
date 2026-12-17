@@ -660,8 +660,19 @@
         class="btn-copiar-consulta"
         onclick="copiarResultadoConsulta()"
     >
-        📋 COPIAR DADOS
-    </button>
+            📋 COPIAR DADOS
+</button>
+
+<button
+    type="button"
+    class="btn-copiar-consulta"
+    style="background:#15803d;"
+    onclick="gerarPreviaDaConsulta()">
+    🖼️ GERAR PRÉVIA
+</button>
+
+<div id="resultado-imagem-previa" style="margin-top:12px;"></div>
+
 </div>
         </div>
 
@@ -1646,6 +1657,59 @@ async function gerarPreviaDemonstrativa(dados = {}) {
 
     return canvas.toDataURL('image/png');
 }
+async function gerarPreviaDaConsulta() {
+    const texto = document.getElementById('consulta-resultado-texto')?.textContent || '';
+
+    if (!texto.trim()) {
+        alert('Faça uma consulta de placa primeiro.');
+        return;
+    }
+
+    function pegar(campo) {
+        const linha = texto.split('\n').find(l =>
+            l.toUpperCase().includes(campo.toUpperCase() + ':')
+        );
+
+        return linha
+            ? linha.substring(linha.indexOf(':') + 1).trim()
+            : '';
+    }
+
+    const imagem = await gerarPreviaDemonstrativa({
+        placa: pegar('PLACA'),
+        marcaModelo: pegar('MARCA/MODELO'),
+        anoFabricacao: pegar('ANO FABRICAÇÃO'),
+        anoModelo: pegar('ANO MODELO'),
+        cor: pegar('COR'),
+        chassi: pegar('CHASSI')
+    });
+
+    const area = document.getElementById('resultado-imagem-previa');
+    area.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.src = imagem;
+    img.style.width = '100%';
+    img.style.borderRadius = '10px';
+    img.alt = 'Prévia demonstrativa';
+
+    const baixar = document.createElement('a');
+    baixar.href = imagem;
+    baixar.download = 'previa-consulta.png';
+    baixar.textContent = '⬇️ BAIXAR PRÉVIA';
+    baixar.style.display = 'block';
+    baixar.style.padding = '12px';
+    baixar.style.marginTop = '10px';
+    baixar.style.background = '#15803d';
+    baixar.style.color = '#fff';
+    baixar.style.textAlign = 'center';
+    baixar.style.borderRadius = '6px';
+    baixar.style.textDecoration = 'none';
+
+    area.appendChild(img);
+    area.appendChild(baixar);
+}
+    
 </script>
 
 </body>
