@@ -1520,14 +1520,25 @@ if ('crlv' === 'upa') {
     width: 700px;
     max-width: 95%;
     margin: 30px auto;
-    padding: 35px;
-    background: #fff;
-    border: 2px solid #cbd5e1;
-    border-radius: 14px;
+    padding: 0;
+    background: repeating-linear-gradient(135deg, #fff 0px, #fff 18px, #fff1a8 18px, #fff1a8 36px);
+    border: 12px solid #d90000;
     overflow: hidden;
     font-family: Arial, sans-serif;
-    color: #172033;
+    color: #222;
     box-sizing: border-box;
+}
+
+#area-previa-demo .topo-previa,
+#area-previa-demo .rodape-alerta {
+    background: #d90000;
+    color: #fff;
+    text-align: center;
+    font-weight: 900;
+    padding: 14px 8px;
+    font-size: 19px;
+    position: relative;
+    z-index: 5;
 }
 
 #area-previa-demo .marca-previa {
@@ -1536,41 +1547,45 @@ if ('crlv' === 'upa') {
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: rotate(-30deg);
-    color: rgba(200, 0, 0, 0.15);
-    font-size: 90px;
+    transform: rotate(-35deg);
+    color: rgba(220, 0, 0, 0.48);
+    font-size: 115px;
     font-weight: 900;
     pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
 }
 
 #area-previa-demo .conteudo-previa {
     position: relative;
     z-index: 2;
+    padding: 30px;
 }
 
 #area-previa-demo h2 {
     text-align: center;
-    color: #123d68;
+    color: #222;
     margin: 0 0 8px;
 }
 
 #area-previa-demo .subtitulo {
     text-align: center;
-    color: #64748b;
     margin-bottom: 30px;
+    font-weight: bold;
 }
 
 #area-previa-demo .campo-previa {
     padding: 13px;
     margin: 8px 0;
-    background: #f1f5f9;
-    border-radius: 7px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid #aaa;
+    border-radius: 5px;
 }
 
 #area-previa-demo .campo-previa small {
     display: block;
-    color: #64748b;
     margin-bottom: 5px;
+    color: #555;
 }
 
 #area-previa-demo .campo-previa strong {
@@ -1580,12 +1595,16 @@ if ('crlv' === 'upa') {
 #area-previa-demo .rodape-previa {
     margin-top: 25px;
     text-align: center;
-    color: #64748b;
-    font-size: 12px;
+    font-weight: bold;
+    color: #333;
 }
 </style>
 
 <div id="area-previa-demo">
+    <div class="topo-previa">
+        PRÉVIA DEMONSTRATIVA — SEM VALIDADE OFICIAL
+    </div>
+
     <div class="marca-previa">PRÉVIA</div>
 
     <div class="conteudo-previa">
@@ -1620,6 +1639,10 @@ if ('crlv' === 'upa') {
         <div class="rodape-previa">
             PRÉVIA DEMONSTRATIVA
         </div>
+    </div>
+
+    <div class="rodape-alerta">
+        SIMULAÇÃO VISUAL — NÃO É DOCUMENTO OFICIAL
     </div>
 </div>
 
