@@ -698,7 +698,7 @@
             <img src="clean-bg.png?v=20260504-3" class="pdf-bg">
             <div id="pv-detran_topo" class="overlay-text" style="top: 72.00px; left: 28.00px; width: 140px; height: 10px; background:#fff !important; color:#000; -webkit-text-fill-color:#000; font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: 6px; line-height:10px; transform:none; z-index:20;">DETRAN - AM</div>
             <div id="pv-renavam" class="overlay-text" style="top: 134.58px; left: 41.41px; width: 90px; height: 14px; color:#000; -webkit-text-fill-color:#000; transform:translateY(0);">00936933747</div>
-            <div id="pv-placa" class="overlay-text" style="top: 107.20px; left: 36.50px; width: 65px; height: 22px;">JXW7175</div>
+            <div id="pv-placa" class="overlay-text" style="top: 169.58px; left: 41.41px; width: 60px; height: 14px;">JXW7175</div>
             <div id="pv-exercicio" class="overlay-text" style="top: 169.58px; left: 136.95px; width: 36px; height: 14px;">2021</div>
             <div id="pv-ano_fab" class="overlay-text" style="top: 204.59px; left: 41.41px; width: 36px; height: 14px;">2007</div>
             <div id="pv-ano_mod" class="overlay-text" style="top: 204.59px; left: 136.95px; width: 36px; height: 14px;">2008</div>
@@ -1640,28 +1640,6 @@ async function gerarPreviaDaConsulta() {
         const valorPx = Math.max(10, Math.round(14 * scale));
 
         itens.forEach((item, i) => {
-            // COORDENADA DEFINIDA: RENAVAM
-            // Ponto inicial: X=64 | Y=217
-            if (item.titulo.toUpperCase().includes('RENAVAM')) {
-                const x = 64 * scale;
-                const y = 217 * scale;
-                const largura = w - x - margem;
-                ctx.save();
-                ctx.beginPath();
-                ctx.rect(x, y, largura, Math.round(34 * scale));
-                ctx.clip();
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = '#475569';
-                ctx.font = `700 ${tituloPx}px Arial`;
-                ctx.fillText(item.titulo.toUpperCase(), x, y, largura);
-                ctx.fillStyle = '#111827';
-                ctx.font = `700 ${valorPx}px Arial`;
-                ctx.fillText(item.valor, x, y + tituloPx + Math.round(5 * scale), largura);
-                ctx.restore();
-                return;
-            }
-
             // COORDENADA DE TESTE: DETRAN - AM
             // Top (Y)=72 | Left (X)=28 | Width=140 | Height=10
             if (i === 0) {
@@ -1681,26 +1659,6 @@ async function gerarPreviaDaConsulta() {
                 ctx.fillStyle = '#111827';
                 ctx.font = `700 ${Math.max(8, Math.round(10 * scale))}px Arial`;
                 ctx.fillText(textoCampo, x, y, largura);
-                ctx.restore();
-                return;
-            }
-
-            // COORDENADA DEFINIDA: PLACA
-            // Ponto inicial: X=64 | Y=275 | Width=60 | Height=14
-            if (item.titulo.toUpperCase().includes('PLACA')) {
-                const x = 64 * scale;
-                const y = 275 * scale;
-                const largura = 60 * scale;
-                const altura = 14 * scale;
-                ctx.save();
-                ctx.beginPath();
-                ctx.rect(x, y, largura, altura);
-                ctx.clip();
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = '#111827';
-                ctx.font = `700 ${Math.max(8, Math.round(10 * scale))}px Arial`;
-                ctx.fillText(item.valor, x, y, largura);
                 ctx.restore();
                 return;
             }
