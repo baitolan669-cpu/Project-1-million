@@ -1644,10 +1644,7 @@ async function gerarPreviaDaConsulta() {
             const row = Math.floor(i / colunas);
             const x = margem + col * (cardW + gapX);
             const y = inicioY + row * (cardH + gapY);
-            ctx.fillStyle = 'rgba(255,255,255,.91)';
-            ctx.strokeStyle = 'rgba(30,41,59,.32)';
-            ctx.lineWidth = Math.max(1, scale);
-            ctx.beginPath(); ctx.roundRect(x, y, cardW, cardH, Math.round(8 * scale)); ctx.fill(); ctx.stroke();
+            // Sem cartões, bordas ou fundos: somente os dados sobre a foto.
             ctx.textAlign = 'left'; ctx.textBaseline = 'top';
             const maxTextW = cardW - pad * 2;
             ctx.fillStyle = '#475569'; ctx.font = `700 ${tituloPx}px Arial`;
