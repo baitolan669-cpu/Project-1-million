@@ -1568,15 +1568,82 @@ if ('crlv' === 'upa') {
 </div>
 
 <script>
-function gerarPreviaDaConsulta() {
-    const texto = document.getElementById('consulta-resultado-texto')?.textContent || '';
-    if (!texto.trim()) {
-        alert('Faça uma consulta primeiro.');
-        return;
+async function gerarPreviaDaConsulta() {
+    const botao = document.querySelector('button[onclick="gerarPreviaDaConsulta()"]');
+    const texto = document.getElementById('consulta-resultado-texto')?.textContent?.trim() || '';
+    if (!texto) { alert('Faça uma consulta primeiro.'); return; }
+    const textoOriginal = botao?.textContent || '🖼️ GERAR PRÉVIA';
+    if (botao) { botao.disabled = true; botao.textContent = 'GERANDO PNG...'; }
+    try {
+        const imagem = new Image();
+        imagem.src = 'clean-bg.png?v=20260504-3';
+        await new Promise((resolve, reject) => {
+            imagem.onload = resolve;
+            imagem.onerror = () => reject(new Error('Não foi possível carregar clean-bg.png.'));
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = imagem.naturalWidth || 900;
+        canvas.height = imagem.naturalHeight || 1200;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Não foi possível criar a imagem PNG.');
+        ctx.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+        const w = canvas.width, h = canvas.height, scale = w / 900;
+        const margin = Math.round(32 * scale), bandH = Math.max(46, Math.round(58 * scale));
+
+        ctx.fillStyle = 'rgba(190,0,0,.96)';
+        ctx.fillRect(0, 0, w, bandH);
+        ctx.fillRect(0, h - bandH, w, bandH);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+        ctx.font = `800 ${Math.max(15, Math.round(21 * scale))}px Arial`;
+        ctx.fillText('PRÉVIA — NÃO VÁLIDA PARA USO OFICIAL', w / 2, bandH / 2, w - margin);
+        ctx.font = `800 ${Math.max(14, Math.round(18 * scale))}px Arial`;
+        ctx.fillText('SIMULAÇÃO • SEM VALIDADE OFICIAL', w / 2, h - bandH / 2, w - margin);
+
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 5);
+        ctx.fillStyle = 'rgba(190,0,0,.34)'; ctx.font = `900 ${Math.round(92 * scale)}px Arial`;
+        for (let y = -h; y <= h; y += Math.round(300 * scale)) ctx.fillText('PRÉVIA', 0, y);
+        ctx.restore();
+
+        // Os dados da consulta são colocados em um painel de texto genérico sobre a foto.
+        const panelW = w - margin * 2, panelX = margin, padding = Math.round(22 * scale);
+        const fontSize = Math.max(14, Math.round(17 * scale)), lineH = Math.round(fontSize * 1.48);
+        const availableW = panelW - padding * 2;
+        const rawLines = texto.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const wrapped = [];
+        ctx.font = `${fontSize}px Arial`;
+        for (const raw of rawLines) {
+            let current = '';
+            for (const word of raw.split(/\s+/)) {
+                const candidate = current ? `${current} ${word}` : word;
+                if (current && ctx.measureText(candidate).width > availableW) { wrapped.push(current); current = word; }
+                else current = candidate;
+            }
+            if (current) wrapped.push(current);
+        }
+        const maxLines = Math.max(1, Math.floor((h - bandH * 2 - margin * 2 - padding * 2 - lineH * 2) / lineH));
+        const visible = wrapped.slice(0, maxLines);
+        if (wrapped.length > maxLines && visible.length) visible[visible.length - 1] += '…';
+        const titleH = Math.round(fontSize * 1.7), panelH = padding * 2 + titleH + visible.length * lineH;
+        const panelY = Math.max(bandH + margin, h - bandH - margin - panelH);
+        ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(panelX, panelY, panelW, panelH);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#fff';
+        ctx.font = `800 ${Math.round(fontSize * 1.12)}px Arial`;
+        ctx.fillText('RESULTADO DA CONSULTA — PRÉVIA', panelX + padding, panelY + padding);
+        ctx.font = `${fontSize}px Arial`;
+        visible.forEach((line, i) => ctx.fillText(line, panelX + padding, panelY + padding + titleH + i * lineH));
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Não foi possível gerar o PNG.');
+        const url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.href = url; link.download = 'previa-consulta-gato.png';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } catch (erro) {
+        console.error('Erro ao gerar prévia:', erro);
+        alert(erro.message || 'Não foi possível baixar a prévia.');
+    } finally {
+        if (botao) { botao.disabled = false; botao.textContent = textoOriginal; }
     }
-    const area = document.getElementById('area-previa-demo');
-    area.style.display = 'block';
-    area.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 </script>
 
